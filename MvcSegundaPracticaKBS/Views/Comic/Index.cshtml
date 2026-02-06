@@ -1,0 +1,35 @@
+﻿@model List<Comic>
+
+<h1 style="color:blueviolet">COMICS SQL ORACLE</h1>
+
+<a  asp-controller="Comic"   asp-action="CreateComic" class="btn btn-dark">
+    CREAR UN NUEVO COMIC
+</a>
+
+<table class="table">
+    <thead class="thead-dark">
+        <tr>
+            <th>IMG</th>
+            <th>Nombre</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+
+        @foreach (Comic c in Model)
+        {
+            <tr>
+                <td><img src="@c.Imagen" alt="Alternate Text" style="height:150px; width:170px"/></td>
+                <td>@c.Nombre</td>
+                <td>
+                    @* otra forma para el link *@
+                    <a  asp-controller="Comic"   asp-action="DetailsComic"    asp-route-idcomic="@c.Idcomic" class="btn btn-success">
+                        Ver detalles
+                    </a>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+
